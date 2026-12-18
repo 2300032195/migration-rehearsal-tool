@@ -1,0 +1,25 @@
+:root { --ink:#1d2326; --paper:#f6f5f1; --line:#d9d6cc; --safe:#1f7a4d; --risky:#a85f00; --block:#b3261e; --muted:#5d666b; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.2; }
+h1 { font-size: 2rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.35rem; margin: 2.2rem 0 .75rem; }
+a { color: #0b5a7a; }
+a:focus-visible { outline: 3px solid #0b5a7a; outline-offset: 2px; }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #ecebe4; font-weight: 600; }
+.scroll { overflow-x: auto; }
+pre { background: #fff; border: 1px solid var(--line); padding: .75rem; overflow-x: auto; font-size: .85rem; margin: 0; }
+.verdict { display: inline-block; font: 700 2.6rem/1 Georgia, serif; padding: .8rem 1.6rem; border: 4px solid currentColor; border-radius: 4px; transform: rotate(-2deg); margin: 1rem 0 .5rem; }
+.verdict.SAFE { color: var(--safe); } .verdict.RISKY { color: var(--risky); } .verdict.BLOCK { color: var(--block); }
+.verdict.NONE { color: var(--muted); font-size: 1.4rem; }
+.tag { font-weight: 600; } .tag.BLOCKER, .tag.HIGH { color: var(--block); } .tag.MEDIUM { color: var(--risky); } .tag.LOW { color: var(--muted); }
+.facts { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; }
+.facts div { min-width: 8rem; } .facts b { display: block; font-size: 1.4rem; }
+.error { color: var(--block); }
+.finding { background:#fff; border:1px solid var(--line); border-left-width: 5px; padding:.7rem 1rem; margin:.6rem 0; }
+.finding.BLOCKER, .finding.HIGH { border-left-color: var(--block); } .finding.MEDIUM { border-left-color: var(--risky); } .finding.LOW { border-left-color: var(--muted); }
+code { background:#ecebe4; padding:.1rem .3rem; }

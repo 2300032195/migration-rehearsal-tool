@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="3"
+        th:if="${run.status().name() == 'QUEUED' or run.status().name() == 'RUNNING'}">
+  <title th:text="'Rehearsal #' + ${run.id()}">Rehearsal</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main>
+  <p><a th:href="@{/}">All rehearsals</a></p>
+  <h1 th:text="'Rehearsal #' + ${run.id()}">Rehearsal #1</h1>
+  <p class="muted" th:text="${run.status()}">COMPLETED</p>
+
+  <div th:class="'verdict ' + ${run.verdict() != null ? run.verdict() : 'NONE'}"
+       th:text="${run.verdict() != null} ? ${run.verdict()} : 'NO VERDICT YET'">SAFE</div>
+
+  <p class="error" th:if="${run.errorMessage() != null}" th:text="${run.errorMessage()}"></p>
+
+  <div class="facts" th:if="${run.migrationMs() != null}">
+    <div><b th:text="${run.migrationMs()} + ' ms'">0</b>Migration time</div>
+    <div><b th:text="${run.maxBlockedMs()} + ' ms'">0</b>Longest wait of background traffic</div>
+    <div><b th:text="${run.durationMs()} + ' ms'">0</b>Whole rehearsal</div>
+  </div>
+
+  <h2>Findings</h2>
+  <p th:if="${run.findings().isEmpty()}">Nothing suspicious was found.</p>
+  <div th:each="f : ${run.findings()}" th:class="'finding ' + ${f.severity()}">
+    <span th:class="'tag ' + ${f.severity()}" th:text="${f.severity()}">HIGH</span>
+    <strong th:text="${f.ruleName()}">Rule</strong>
+    <div th:text="${f.message()}">Message</div>
+    <div class="muted"><b>Safer approach:</b> <span th:text="${f.suggestion()}">Suggestion</span></div>
+  </div>
+
+  <h2>Query performance (milliseconds)</h2>
+  <p th:if="${run.queries().isEmpty()}">No workload queries were measured.</p>
+  <div class="scroll" th:unless="${run.queries().isEmpty()}">
+    <table>
+      <thead><tr><th>#</th><th>Query</th><th>Before p50</th><th>Before p95</th><th>After p50</th><th>After p95</th></tr></thead>
+      <tbody th:each="q : ${run.queries()}">
+        <tr>
+          <td th:text="${q.queryNo()}">1</td>
+          <td><code th:text="${q.sql()}">SELECT 1</code></td>
+          <td th:text="${q.beforeError() != null} ? 'error' : ${#numbers.formatDecimal(q.beforeP50Ms(), 1, 2)}">0</td>
+          <td th:text="${q.beforeError() != null} ? 'error' : ${#numbers.formatDecimal(q.beforeP95Ms(), 1, 2)}">0</td>
+          <td th:text="${q.afterError() != null} ? 'error' : ${#numbers.formatDecimal(q.afterP50Ms(), 1, 2)}">0</td>
+          <td th:text="${q.afterError() != null} ? 'error' : ${#numbers.formatDecimal(q.afterP95Ms(), 1, 2)}">0</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td colspan="5">
+            <details>
+              <summary>EXPLAIN plans and errors</summary>
+              <p class="muted">Before</p><pre th:text="${q.beforeError() != null} ? ${q.beforeError()} : ${q.beforePlan()}"></pre>
+              <p class="muted">After</p><pre th:text="${q.afterError() != null} ? ${q.afterError()} : ${q.afterPlan()}"></pre>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Migration script</h2>
+  <pre th:text="${run.migrationScript()}">ALTER TABLE ...</pre>
+</main>
+</body>
+</html>

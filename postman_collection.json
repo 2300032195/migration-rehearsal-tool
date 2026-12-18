@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Migration Rehearsal Tool",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "{{username}}", "type": "string" },
+      { "key": "password", "value": "{{password}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "username", "value": "admin" },
+    { "key": "password", "value": "change_me_api" },
+    { "key": "runId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Submit rehearsal (select files in the Body tab)",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "X-Rehearsal-Client", "value": "postman" } ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "migration", "type": "file", "src": [] },
+            { "key": "workload", "type": "file", "src": [] }
+          ]
+        },
+        "url": { "raw": "{{baseUrl}}/api/rehearsals", "host": ["{{baseUrl}}"], "path": ["api", "rehearsals"] }
+      }
+    },
+    {
+      "name": "List rehearsals",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/rehearsals", "host": ["{{baseUrl}}"], "path": ["api", "rehearsals"] }
+      }
+    },
+    {
+      "name": "Get one rehearsal",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/rehearsals/{{runId}}", "host": ["{{baseUrl}}"], "path": ["api", "rehearsals", "{{runId}}"] }
+      }
+    }
+  ]
+}

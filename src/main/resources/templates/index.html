@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migration Rehearsal Tool</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main>
+  <h1>Migration Rehearsal Tool</h1>
+  <p class="muted">Upload a migration with the API (see the README), then open its report here.</p>
+  <h2>Recent rehearsals</h2>
+  <p th:if="${runs.isEmpty()}">No rehearsals yet. Submit a migration file to <code>POST /api/rehearsals</code>.</p>
+  <div class="scroll" th:unless="${runs.isEmpty()}">
+    <table>
+      <thead><tr><th>Run</th><th>Status</th><th>Verdict</th><th>Started</th><th>Duration (ms)</th></tr></thead>
+      <tbody>
+      <tr th:each="r : ${runs}">
+        <td><a th:href="@{/reports/{id}(id=${r.id()})}" th:text="'#' + ${r.id()}">#1</a></td>
+        <td th:text="${r.status()}">COMPLETED</td>
+        <td th:text="${r.verdict() != null} ? ${r.verdict()} : '-'">SAFE</td>
+        <td th:text="${#temporals.format(r.startedAt(), 'yyyy-MM-dd HH:mm:ss')}">2026-01-01</td>
+        <td th:text="${r.durationMs() != null} ? ${r.durationMs()} : '-'">1200</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
